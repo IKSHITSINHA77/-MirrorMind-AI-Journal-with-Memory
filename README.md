@@ -1,31 +1,53 @@
 # 🪞 MirrorMind — Journal with Memory
 
-> A personal journaling companion that remembers everything you write and helps you reflect on patterns, emotions, and growth.
+> A beautiful, fully offline-capable personal journaling app with an intelligent reflection companion that reads all your entries and helps you understand yourself better.
 
 ---
 
 ## ✨ Features
 
-- **Persistent Journal Entries** — Write dated entries with word count tracking and a clean sidebar for quick navigation
-- **Reflection Chat** — Switch to "Reflect" mode and chat with a companion that has read all your entries
-- **Memory-Aware Responses** — References your actual words, spots recurring themes, and notices emotional patterns across time
-- **Zero Backend Required** — Runs entirely in-browser; entries live in-session, calls go directly to the API
-- **Dark/Light Mode Ready** — Built with semantic CSS variables that adapt to system preference
+### 📝 Rich Journal Editor
+- **Titled entries** with auto-generated titles from your text
+- **Mood tracking** — tag each entry with one of 8 moods (Happy, Calm, Sad, Frustrated, Anxious, Excited, Tired, Reflective)
+- **Custom tags** — add freeform topic tags (press Enter or comma to add)
+- **Word count & read time** displayed live as you type
+- **Auto-save prompt** when switching entries with unsaved changes
 
----
+### 💬 Reflection Companion
+- Chat with a companion that has read **all your journal entries**
+- References your actual words, moods, and tags in responses
+- Spots **emotional patterns**, recurring themes, and contradictions
+- **Quick-prompt buttons** to get started instantly:
+  - *What patterns do you see in my mood?*
+  - *What have I been stressed about?*
+  - *Summarise my week*
+  - *What am I grateful for?*
+  - *Give me a writing prompt*
+- Full **multi-turn conversation** with message history
 
-## 🚀 How It Works
+### 📊 Stats & Insights (Sidebar)
+- Total entries and total words written
+- **7-day writing streak** tracker with visual dot calendar
+- **Mood breakdown** — animated bar chart of all moods across entries
+- **Top topics** — tag cloud showing your most-used tags
 
-```
-Write an entry  →  Save it  →  Switch to Reflect  →  Chat with your companion
-```
+### 🗓 Timeline View
+- All entries grouped by **month** in a visual timeline
+- Mood emoji, word count, date, and tags visible at a glance
+- Click any entry to open it in the editor
 
-The companion receives your full journal history as context on every message. It can:
+### 🔍 Full-Text Search
+- Search across **titles, body text, and tags** simultaneously
+- Results show **highlighted snippets** of matching text
+- Click any result to jump straight to that entry
 
-- Identify emotional patterns across entries
-- Help you process a specific situation in depth
-- Surface recurring themes you might be glossing over
-- Celebrate wins and progress you've written about
+### 🌙 Dark / Light Mode
+- One-click theme toggle in the top bar
+- Fully styled for both modes with thoughtful color ramps
+
+### 📤 Export
+- Export all entries as a single **Markdown file** (one click)
+- Includes title, date, mood, tags, and full text per entry
 
 ---
 
@@ -33,11 +55,11 @@ The companion receives your full journal history as context on every message. It
 
 | Layer | Technology |
 |---|---|
-| UI | Vanilla HTML/CSS/JS (single-file artifact) |
-| Backend | REST API (chat completions) |
-| Styling | CSS custom properties (design tokens) |
+| UI | Vanilla HTML / CSS / JS — zero dependencies, single file |
+| Backend | REST API (chat completions endpoint) |
 | Icons | [Tabler Icons](https://tabler.io/icons) webfont |
-| State | In-memory JS (entries + chat history) |
+| State | In-memory JS (entries + chat history per session) |
+| Styling | CSS custom properties — light & dark mode |
 
 ---
 
@@ -49,11 +71,11 @@ The companion receives your full journal history as context on every message. It
 ### Run Locally
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/mirrormind.git
-cd mirrormind
+git clone https://github.com/IKSHITSINHA77/-MirrorMind-AI-Journal-with-Memory.git
+cd -MirrorMind-AI-Journal-with-Memory
 ```
 
-Open `index.html` in your browser — or serve it with any static server:
+Open `index.html` directly in your browser — or use any static server:
 
 ```bash
 npx serve .
@@ -61,52 +83,55 @@ npx serve .
 python3 -m http.server 8080
 ```
 
-### Configure API Key
+### Configure Your API Key
 
-In `index.html`, locate the API call and add your key to the request headers:
+In `index.html`, find the `sendMessage` function and add your API key to the fetch headers:
 
 ```js
 headers: {
-  "Content-Type": "application/json",
-  "x-api-key": "YOUR_API_KEY_HERE"
+  'Content-Type': 'application/json',
+  'x-api-key': 'YOUR_API_KEY_HERE',
+  'anthropic-version': '2023-06-01'
 }
 ```
 
-> ⚠️ For production, never expose your API key in client-side code. Route requests through a backend proxy instead.
+> ⚠️ Never expose API keys in client-side code in production. Route requests through a backend proxy.
 
 ---
 
 ## 🗂 Project Structure
 
 ```
-mirrormind/
-├── index.html       # Single-file app (UI + logic + API integration)
-└── README.md        # You're reading it
+-MirrorMind-AI-Journal-with-Memory/
+├── index.html     # Complete single-file app — editor, chat, timeline, search, stats
+└── README.md      # This file
 ```
 
 ---
 
-## 💡 Example Prompts to Try
+## 💡 How to Use
 
-After writing a few entries, ask your companion:
-
-- *"What patterns do you notice in my mood this week?"*
-- *"What have I been stressed about lately?"*
-- *"What's one thing I seem to keep putting off?"*
-- *"What am I doing well that I might be underselling?"*
+1. **Write** — Click "New entry", pick a mood, add tags, and write freely
+2. **Save** — Hit the Save button (entries persist for the session)
+3. **Reflect** — Switch to the Reflect tab and chat about your entries
+4. **Explore** — Use Timeline to browse entries by month, Search to find anything
+5. **Stats** — Open the Stats sidebar tab to see your mood trends and writing streak
+6. **Export** — Click the download icon to save all entries as Markdown
 
 ---
 
 ## 🔮 Roadmap Ideas
 
-- [ ] LocalStorage / IndexedDB persistence across sessions
-- [ ] Export entries as Markdown or PDF
-- [ ] Mood tagging and timeline visualization
-- [ ] Weekly reflection summaries
+- [ ] `localStorage` / IndexedDB persistence across browser sessions
+- [ ] PDF export with styled layout
+- [ ] Daily reminder / notification support (PWA)
+- [ ] Mood trend chart (line graph over time)
+- [ ] Password-protected entries
 - [ ] Voice-to-text entry input
+- [ ] Weekly auto-generated reflection summary
 
 ---
 
 ## 📄 License
 
-MIT — feel free to fork, remix, and make it your own.
+MIT — free to fork, remix, and build on.
